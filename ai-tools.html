@@ -652,7 +652,57 @@ footer {
   padding-top: 20px !important;
   text-align: center !important;
 }
+@keyframes moveCyanOrb {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(160px, 70px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
 
+@keyframes movePurpleOrb {
+  0%   { transform: translate(0px, 0px) scale(1); }
+  50%  { transform: translate(-150px, -60px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+/* Bilkul Photo Jaisa Royal-Blue Background */
+body {
+  background-color: #162a68 !important;
+  background-image: linear-gradient(135deg, #0f1e4d 0%, #1c3582 50%, #1a2663 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Bilkul Photo Jaisa Bright Cyan Orb (Left Side) */
+body::before {
+  content: "" !important;
+  position: fixed !important;
+  top: 26% !important;
+  left: 16% !important;
+  width: 280px !important;
+  height: 280px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.9) 0%, rgba(14, 165, 233, 0.5) 45%, transparent 72%) !important;
+  filter: blur(28px) !important;
+  z-index: -1 !important;
+  animation: moveCyanOrb 7s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+
+/* Bilkul Photo Jaisa Purple-Pink Orb (Right Side) */
+body::after {
+  content: "" !important;
+  position: fixed !important;
+  top: 38% !important;
+  right: 22% !important;
+  width: 270px !important;
+  height: 270px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(circle, rgba(217, 70, 239, 0.85) 0%, rgba(168, 85, 247, 0.48) 45%, transparent 72%) !important;
+  filter: blur(28px) !important;
+  z-index: -1 !important;
+  animation: movePurpleOrb 8s ease-in-out infinite !important;
+  pointer-events: none !important;
+}
+    
   </style>
 </head>
 <body>
