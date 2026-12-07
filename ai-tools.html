@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools Directory | Jigar Mishra</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    }
+
+    @keyframes moveCyanOrb {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(200px, 90px) scale(1.12); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    @keyframes movePurpleOrb {
+      0%   { transform: translate(0px, 0px) scale(1); }
+      50%  { transform: translate(-190px, -80px) scale(1.12); }
+      100% { transform: translate(0px, 0px) scale(1); }
+    }
+
+    body {
+      background-color: #0e1c47;
+      background-image: linear-gradient(135deg, #0b163b 0%, #162b6e 50%, #1d225c 100%);
+      background-attachment: fixed;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 18px 20px;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 15%;
+      left: 12%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.72), transparent 70%);
+      filter: blur(45px);
+      z-index: -1;
+      animation: moveCyanOrb 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 15%;
+      right: 10%;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.65), transparent 70%);
+      filter: blur(48px);
+      z-index: -1;
+      animation: movePurpleOrb 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* SAME LIQUID GLASS + WHITE SHINE SWEEP + GLOW ON ALL ELEMENTS */
+    nav, .search-box, .filter-btn, .tool-card, .visit-btn, .back-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02));
+      backdrop-filter: blur(5px) brightness(1.15);
+      -webkit-backdrop-filter: blur(5px) brightness(1.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.75), 0 8px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s, background 0.3s;
+    }
+
+    nav::after, .search-box::after, .filter-btn::after, .tool-card::after, .visit-btn::after, .back-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -125%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    nav:hover::after, .search-box:hover::after, .search-box:focus-within::after,
+    .filter-btn:hover::after, .tool-card:hover::after, .visit-btn:hover::after, .back-btn:hover::after,
+    nav:active::after, .filter-btn:active::after, .tool-card:active::after, .visit-btn:active::after, .back-btn:active::after {
+      left: 155%;
+    }
+
+    nav:hover, .search-box:hover, .search-box:focus-within,
+    .filter-btn:hover, .tool-card:hover, .visit-btn:hover, .back-btn:hover {
+      transform: translateY(-5px) scale(1.015);
+      border-color: #ffffff;
+      box-shadow:
+        inset 0 2px 8px rgba(255, 255, 255, 0.92),
+        0 12px 32px rgba(56, 189, 248, 0.5);
+    }
+
+    nav:active, .filter-btn:active, .filter-btn.active, .tool-card:active, .visit-btn:active, .back-btn:active {
+      transform: translateY(-2px) scale(0.99);
+      border-color: #ffffff;
+      box-shadow:
+        inset 0 2px 10px rgba(255, 255, 255, 1),
+        0 0 28px rgba(125, 211, 252, 0.88);
+    }
+
+    /* Compact Liquid Glass Navbar */
+    nav {
+      max-width: 760px;
+      margin: 0 auto 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      border-radius: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(14, 165, 233, 0.25));
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.9), 0 0 16px rgba(56, 189, 248, 0.65);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .logo:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.95);
+    }
+
+    .back-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    /* Hero & Search Bar */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      max-width: 520px;
+      margin: 0 auto 16px;
+      border-radius: 999px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 22px;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.96rem;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: #cbd5e1;
+    }
+
+    /* 4 Capsule Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(192, 132, 252, 0.45));
+    }
+
+    /* AI Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .tool-card {
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      color: #bae6fd;
+    }
+
+    .free-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .tool-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .tool-card p {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .visit-btn {
+      display: inline-block;
+      text-align: center;
+      padding: 9px 14px;
+      border-radius: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 18px 0;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.search-wrap {
+  width: 100% !important;
+  max-width: 500px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#searchInput {
+  display: block !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto 12px auto !important;
+  padding: 10px 20px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.75), 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  outline: none !important;
+  transition: border-color 0.25s, box-shadow 0.25s !important;
+}
+
+#searchInput::placeholder {
+  color: #e2e8f0 !important;
+}
+
+#searchInput:hover, #searchInput:focus {
+  border-color: #ffffff !important;
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.95), 0 0 24px rgba(56, 189, 248, 0.75) !important;
+}
+
+.hero, .controls-row, .filter-tags-row {
+  margin-bottom: 24px !important;
+}
+
+/* Search AI Tool Bar Par Navbar & Filter Capsules Jaisa Same Glow + Shine Sweep */
+.search-wrap {
+  position: relative !important;
+  overflow: hidden !important;
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto 12px auto !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03)) !important;
+  backdrop-filter: blur(6px) brightness(1.15) !important;
+  -webkit-backdrop-filter: blur(6px) brightness(1.15) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.75), 0 8px 20px rgba(0, 0, 0, 0.25) !important;
+  transition: transform 0.3s ease, border-color 0.25s, box-shadow 0.25s !important;
+}
+
+.search-wrap::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -125% !important;
+  width: 70% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent) !important;
+  transform: skewX(-20deg) !important;
+  transition: left 0.6s ease !important;
+  pointer-events: none !important;
+}
+
+.search-wrap:hover::after,
+.search-wrap:focus-within::after {
+  left: 155% !important;
+}
+
+.search-wrap:hover,
+.search-wrap:focus-within {
+  transform: translateY(-4px) !important;
+  border-color: #ffffff !important;
+  box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.92), 0 10px 28px rgba(56, 189, 248, 0.55) !important;
+}
+
+#searchInput {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 20px !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  color: #ffffff !important;
+  font-size: 0.92rem !important;
+  outline: none !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Navbar -->
+    
+    <!-- All 8 AI Tools Cards Grid -->
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tools Directory | Jigar Mishra</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background-color: #0e1c47;
+      background-image: linear-gradient(135deg, #0b163b 0%, #162b6e 50%, #1d225c 100%);
+      background-attachment: fixed;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 12px 18px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Compact Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.35);
+      border: 1.5px solid #ffffff;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .back-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Compact Header & Search */
+    .hero {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+        .controls-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 999px;
+    }
+
+    .filter-tags-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    }
+
+    .controls-row input {
+      width: 280px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .controls-row input::placeholder {
+      color: #cbd5e1;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(192, 132, 252, 0.55));
+      border-color: #ffffff;
+    }
+
+    /* 4-Column Compact Grid (Fits on 1 Laptop Screen!) */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 550px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+
+    .tool-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(5px);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.7), 0 6px 18px rgba(0, 0, 0, 0.25);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: #ffffff;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.6);
+      color: #bae6fd;
+    }
+
+    .free-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .tool-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .tool-card p {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .visit-btn {
+      display: block;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .visit-btn:hover {
+      background: rgba(56, 189, 248, 0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 0;
+      color: #cbd5e1;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+   }
+
+   .tools-grid {
+  flex: 1 !important;
+  align-content: start !important;
+   
+   }
+
+
+footer {
+  grid-column: 1 / -1 !important;
+  align-self: end !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  text-align: center !important;
+}
+
+.tools-grid {
+  display: grid !important;
+  flex: 1 !important;
+  grid-template-rows: auto 1fr !important;
+}
+
+footer {
+  grid-column: 1 / -1 !important;
+  align-self: end !important;
+  width: 100% !important;
+  padding-top: 20px !important;
+  text-align: center !important;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <a href="index.html" class="logo">JM</a>
+      <a href="index.html" class="back-btn">&larr; Back to Portfolio</a>
+    </nav>
+
+    <div class="hero">
+      <h1>Student AI Tools Directory</h1>
+      <p>Curated list of useful AI tools for coding, studying, research, and design.</p>
+      <div class="controls-row">
+        <div class="search-wrap"><input type="text" id="searchInput" placeholder="Search AI tool..." onkeyup="filterTools()" /></div>
+        <div class="filter-tags-row">
+          <button class="filter-btn active" onclick="setCategory('all', this)">All</button>
+          <button class="filter-btn" onclick="setCategory('coding', this)">Coding</button>
+          <button class="filter-btn" onclick="setCategory('study', this)">Study &amp; Research</button>
+          <button class="filter-btn" onclick="setCategory('design', this)">Design</button>
+        </div>
+
+
+    <div class="tools-grid" id="toolsGrid">
+      <!-- 1. Perplexity AI -->
+      <div class="tool-card" data-category="coding">
+        <div>
+          <div class="card-top">
+            <span class="badge">Study &amp; Research</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>Perplexity AI</h3>
+          <p>AI search engine that answers questions with direct web sources and citations for research.</p>
+        </div>
+        <a href="https://perplexity.ai" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 2. NotebookLM -->
+      <div class="tool-card" data-category="study">
+        <div>
+          <div class="card-top">
+            <span class="badge">Study &amp; Research</span>
+            <span class="free-tag">Free Tier </span>
+          </div>
+          <h3>NotebookLM</h3>
+          <p>Upload your PDFs and class notes to generate study guides, summaries, and audio overviews.</p>
+        </div>
+        <a href="https://notebook.google.com/" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 3. ChatGPT -->
+      <div class="tool-card" data-category="coding">
+        <div>
+          <div class="card-top">
+            <span class="badge">Study &amp; Research</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>ChatGPT</h3>
+          <p>Conversational AI assistant by OpenAI for brainstorming, explanations, writing, and coding help.</p>
+        </div>
+        <a href="https://chatgpt.com" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 4. Claude AI -->
+      <div class="tool-card" data-category="coding">
+        <div>
+          <div class="card-top">
+            <span class="badge">Coding</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>Claude AI</h3>
+          <p>AI assistant by Anthropic known for clean code generation, debugging, and long document analysis.</p>
+        </div>
+        <a href="https://claude.ai" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 5. Google Gemini -->
+      <div class="tool-card" data-category="coding">
+        <div>
+          <div class="card-top">
+            <span class="badge">Study &amp; Research</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>Google Gemini</h3>
+          <p>All-in-one AI assistant for understanding concepts, drafting code, and summarizing notes.</p>
+        </div>
+        <a href="https://gemini.google.com/" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 6. GitHub Copilot -->
+      <div class="tool-card" data-category="all-tools">
+        <div>
+          <div class="card-top">
+            <span class="badge">Coding</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>GitHub Copilot</h3>
+          <p>AI pair programmer that suggests C++, HTML, and CSS code completions inside your editor.</p>
+        </div>
+        <a href="https://github.com" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 7. Google AI Studio -->
+      <div class="tool-card" data-category="all-tools">
+        <div>
+          <div class="card-top">
+            <span class="badge">Design</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>Google AI Studio</h3>
+          <p>Fast playground for students and developers to test Gemini models and build AI apps.</p>
+        </div>
+        <a href="https://aistudio.google.com/" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+      <!-- 8. Canva Magic Studio -->
+        <div class="tool-card" data-category="design">
+        <div>
+          <div class="card-top">
+            <span class="badge">Design</span>
+            <span class="free-tag">Free Tier</span>
+          </div>
+          <h3>Canva Magic Studio</h3>
+          <p>Create presentations, LinkedIn banners, and social graphics quickly with built-in AI design tools.</p>
+        </div>
+        <a href="https://www.canva.com/" target="_blank" class="visit-btn">Open Tool &nearr;</a>
+      </div>
+
+    <footer>
+      <p>&copy; 2026 Jigar Mishra. Built with HTML, CSS &amp; JavaScript.</p>
+    </footer>
+  </div>
+
+  <script>
+    let currentCategory = 'all';
+
+    function setCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterTools();
+    }
+
+    function filterTools() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const matchesCategory = (currentCategory === 'all' || card.getAttribute('data-category') === currentCategory);
+        const matchesSearch = card.innerText.toLowerCase().includes(searchText);
+        card.style.display = (matchesCategory && matchesSearch) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
+
+
